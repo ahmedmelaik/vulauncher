@@ -339,7 +339,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.vulcanlauncher"
+        applicationId = "dev.melaik.vulauncher"
         minSdk = 26
         targetSdk = 36
         versionCode = 41

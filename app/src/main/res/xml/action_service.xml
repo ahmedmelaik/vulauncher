@@ -6,4 +6,4 @@
     android:canRetrieveWindowContent="false"
     android:description="@string/action_service_description"
     android:notificationTimeout="1000"
-    android:packageNames="dev.vulcanlauncher" />
+    android:packageNames="dev.melaik.vulauncher" />

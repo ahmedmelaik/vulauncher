@@ -745,7 +745,7 @@
     <string name="import_damaged">This file is damaged or incomplete. Copy it again.</string>
     <string name="auto_backup_not_saved">The automatic backup couldn’t be saved</string>
     <string name="restore_not_saved">The restored setup couldn’t be saved</string>
-    <string name="app_name" translatable="false">Vulcan</string>
+    <string name="app_name" translatable="false">Vulauncher</string>
     <string name="badge_service_label">Vulcan badges</string>
     <string name="action_service_label">Vulcan actions</string>
     <plurals name="filter_icons">
