@@ -73,6 +73,7 @@ import dev.vulcanlauncher.settings.badgesPage
 import dev.vulcanlauncher.settings.colorsLink
 import dev.vulcanlauncher.settings.colorsPage
 import dev.vulcanlauncher.settings.confirmRestoreFile
+import dev.vulcanlauncher.settings.confirmTheme
 import dev.vulcanlauncher.settings.contributorsPage
 import dev.vulcanlauncher.settings.dockAfterLaunchRow
 import dev.vulcanlauncher.settings.dockBackgroundRow
