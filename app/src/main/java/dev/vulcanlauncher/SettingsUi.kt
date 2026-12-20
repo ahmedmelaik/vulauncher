@@ -388,6 +388,7 @@ class SettingsActivity : VulcanActivity() {
                     .onSuccess { toast(R.string.backup_saved) }
                     .onFailure { toast(R.string.backup_failed, it.message) }
             MainActivity.REQ_RESTORE -> confirmRestoreFile(uri)
+            MainActivity.REQ_THEME -> confirmTheme(uri)
             MainActivity.REQ_BACKUP_FOLDER ->
                 runCatching { store.setBackupFolder(uri) }
                     .onFailure { toast(R.string.backup_folder_failed) }

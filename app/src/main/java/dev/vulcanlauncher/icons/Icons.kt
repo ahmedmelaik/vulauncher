@@ -1302,6 +1302,32 @@ class Icons(private val context: Context, private val looks: Looks) {
         } else null
 
     /**
+     * A theme's own icon colours (importer.THEME_ICONS): backgrounds picked per app from its list, one glyph colour.
+     * Only with themed icons on, as those draw the same monochrome layer.
+     */
+    private val themeIcons: Pair<List<Int>, Int>? =
+        if (android.os.Build.VERSION.SDK_INT >= 33 && looks.on("themedIcons"))
+            runCatching {
+                    context
+                        .getSharedPreferences("data", Context.MODE_PRIVATE)
+                        .getString(dev.vulcanlauncher.importer.THEME_ICONS, null)
+                        ?.let { org.json.JSONObject(it) }
+                        ?.let { o ->
+                            val bg = o.optJSONArray("bg") ?: org.json.JSONArray()
+                            val list = (0 until bg.length()).map { android.graphics.Color.parseColor(bg.getString(it)) }
+                            if (list.isEmpty()) null
+                            else list to android.graphics.Color.parseColor(o.optString("fg", "#FFFFFF"))
+                        }
+                }
+                .getOrNull()
+        else null
+
+    /** The themed colours (background to glyph) for the app or entry [key]. */
+    private fun colorsFor(key: String): Pair<Int, Int>? =
+        themeIcons?.let { (bg, fg) -> bg[Math.floorMod(key.substringBefore('/').hashCode(), bg.size)] to fg }
+            ?: themeColors
+
+    /**
      * Everything that shapes an icon here, for [AppCache]: the pack and its version, the options, the size, the themed
      * colours, the system's own colours and its adaptive-icon mask, which a theme can change. Dark mode only through
      * the themed colours: with it in, every day/night flip redrew every icon. ponytail: an app's own night icon variant
@@ -1318,6 +1344,7 @@ class Icons(private val context: Context, private val looks: Looks) {
                 looks.on("legacyIcons"),
                 size,
                 themeColors,
+                themeIcons,
                 // The system colours, which a pack's icons (Lawnicons) can be drawn in, even with themed icons off
                 // (#133).
                 if (android.os.Build.VERSION.SDK_INT >= 31) context.getColor(android.R.color.system_accent1_500)
@@ -1350,18 +1377,15 @@ class Icons(private val context: Context, private val looks: Looks) {
             p?.calendars?.get("$pkg/$cls")?.let { p.drawable(it + day) }
                 ?: p?.map?.get("$pkg/$cls")?.let { p.drawable(it) }
         var icon = themed ?: base()
+        val colors = colorsFor(pkg)
         if (themed == null && older != null && icon is AdaptiveIconDrawable && looks.on("legacyIcons")) {
-            val themes = themeColors != null && android.os.Build.VERSION.SDK_INT >= 33 && icon.monochrome != null
+            val themes = colors != null && android.os.Build.VERSION.SDK_INT >= 33 && icon.monochrome != null
             if (!themes) older()?.let { icon = it }
         }
         // An icon pack's own icon wins; apps with no monochrome layer keep their colours.
-        if (themed == null && themeColors != null && android.os.Build.VERSION.SDK_INT >= 33)
+        if (themed == null && colors != null && android.os.Build.VERSION.SDK_INT >= 33)
             (icon as? AdaptiveIconDrawable)?.monochrome?.let { mono ->
-                icon =
-                    AdaptiveIconDrawable(
-                        ColorDrawable(themeColors.first),
-                        mono.mutate().apply { setTint(themeColors.second) },
-                    )
+                icon = AdaptiveIconDrawable(ColorDrawable(colors.first), mono.mutate().apply { setTint(colors.second) })
             }
         if (themed == null && p != null && looks.on("autogen") && p.back.isNotEmpty())
             autogen(icon, pkg, p)?.let {
@@ -1543,13 +1567,10 @@ class Icons(private val context: Context, private val looks: Looks) {
             return it
         }
         var icon = base()
-        if (themeColors != null && android.os.Build.VERSION.SDK_INT >= 33)
+        val colors = colorsFor(cacheKey.substringAfter(':'))
+        if (colors != null && android.os.Build.VERSION.SDK_INT >= 33)
             (icon as? AdaptiveIconDrawable)?.monochrome?.let { mono ->
-                icon =
-                    AdaptiveIconDrawable(
-                        ColorDrawable(themeColors.first),
-                        mono.mutate().apply { setTint(themeColors.second) },
-                    )
+                icon = AdaptiveIconDrawable(ColorDrawable(colors.first), mono.mutate().apply { setTint(colors.second) })
             }
         return finished(icon, fromPack = false).also { builtIcons.put(cacheKey, it) }
     }

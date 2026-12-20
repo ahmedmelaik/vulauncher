@@ -32,6 +32,7 @@ import dev.vulcanlauncher.R
 import dev.vulcanlauncher.SettingsActivity
 import dev.vulcanlauncher.home.nowCards
 import dev.vulcanlauncher.home.showQuickStart
+import dev.vulcanlauncher.importer.applyTheme
 import dev.vulcanlauncher.importer.importLaunchers
 import dev.vulcanlauncher.model.choiceName
 import dev.vulcanlauncher.model.choiceOf
@@ -157,6 +158,16 @@ internal fun SettingsActivity.confirmRestoreFile(uri: Uri) {
         .show()
 }
 
+/** Asks before a theme file replaces the home layout, its look and the wallpaper. */
+internal fun SettingsActivity.confirmTheme(uri: Uri) {
+    dialog()
+        .setTitle(R.string.theme_apply)
+        .setMessage(R.string.theme_confirm)
+        .setNegativeButton(R.string.cancel, null)
+        .setPositiveButton(R.string.theme_apply_button) { _, _ -> applyTheme(uri, ::restartHome) }
+        .show()
+}
+
 // ---- Parent page: 4 panels · 8 live-thumbnail rows ----
 
 internal fun SettingsActivity.backupPage(list: LinearLayout) {
@@ -194,6 +205,16 @@ internal fun SettingsActivity.backupPage(list: LinearLayout) {
                 showDailyBackupsSheet()
             },
             folderRow,
+        ),
+    )
+
+    panel(
+        list,
+        getString(R.string.theme_panel),
+        listOf(
+            thumbRow(getString(R.string.theme_apply), getString(R.string.theme_apply_summary), styleLinksThumbDrawable()) {
+                pickFile(MainActivity.REQ_THEME)
+            },
         ),
     )
 

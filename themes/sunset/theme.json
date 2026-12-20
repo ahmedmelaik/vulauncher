@@ -1,0 +1,29 @@
+{
+  "format": "vulauncher-theme-1",
+  "id": "sunset",
+  "name": "Sunset Tower",
+  "wallpaper": "wallpaper.jpg",
+  "fonts": { "big": "fonts/Anton-Regular.ttf", "head": "fonts/BebasNeue-Regular.ttf", "body": "fonts/Poppins-Medium.ttf" },
+  "grid": { "cols": 4, "rows": 9 },
+  "settings": {
+    "dock": "off", "searchBar": "off", "indicator": "none", "labels": "off", "widgetOverlap": "on",
+    "iconSize": "52", "shape": "circle", "themedIcons": "off", "statusBar": "show", "labelShadow": "off",
+    "wallpaperScroll": "off", "pageMargin": "8x0", "accent": "#E53935", "drawerTheme": "dark"
+  },
+  "items": [
+    { "x": 0, "y": 5, "w": 4, "h": 3, "deco": { "text": "{t:dd}", "font": "big", "size": 0, "color": "#FFFFFF", "valign": "bottom", "padding": 12, "tap": "calendar" } },
+    { "x": 0, "y": 8, "w": 2, "h": 1, "deco": { "text": "{t:HH:mm}", "font": "head", "size": 20, "color": "#F0506E", "align": "end", "valign": "top", "padding": 6, "tap": "alarms" } },
+    { "x": 2, "y": 8, "w": 6, "h": 2, "deco": { "text": "{t:EEEE}\n{t:MMMM}", "font": "head", "size": 36, "color": "#FFFFFF", "upper": true, "lineHeight": 0.9, "valign": "top", "padding": 4, "tap": "calendar" } },
+    { "x": 1, "y": 10, "w": 1, "h": 1, "deco": { "ring": "battery", "ringColor": "#FFFFFF", "trackColor": "#33FFFFFF", "ringWidth": 2, "text": "{battery}", "font": "body", "size": 11, "color": "#FFFFFF", "align": "center" } },
+    { "x": 2, "y": 10, "w": 4, "h": 1, "deco": { "text": "Battery level\n{status}", "font": "body", "size": 11, "color": "#FFFFFF", "valign": "center", "padding": 4 } },
+    { "x": 0, "y": 12, "w": 2, "h": 2, "apps": ["role:files", "role:gallery"] },
+    { "x": 2, "y": 12, "w": 2, "h": 2, "apps": ["role:music", "com.spotify.music"] },
+    { "x": 4, "y": 12, "w": 2, "h": 2, "apps": ["role:gallery", "role:camera"] },
+    { "x": 6, "y": 12, "w": 2, "h": 2, "apps": ["role:camera"] },
+    { "x": 0, "y": 14, "w": 2, "h": 2, "apps": ["com.whatsapp", "role:messages"] },
+    { "x": 2, "y": 14, "w": 2, "h": 2, "apps": ["role:browser"] },
+    { "x": 4, "y": 14, "w": 2, "h": 2, "apps": ["com.google.android.youtube", "role:video"] },
+    { "x": 6, "y": 14, "w": 2, "h": 2, "apps": ["role:phone"] },
+    { "x": 3, "y": 16, "w": 2, "h": 2, "apps": ["role:settings"] }
+  ]
+}

@@ -1400,4 +1400,20 @@
     <string name="isolate_tabs_bar_hidden">Off while the tab bar is hidden: swiping is the only way between tabs</string>
     <string name="set_isolateTabs">Isolate tabs</string>
     <string name="set_isolateTabs_info">Switch tabs only by tapping the tab bar, not by swiping sideways</string>
+    <!-- Themes (.vtheme files) and their decorations -->
+    <string name="theme_panel">Themes</string>
+    <string name="theme_apply">Apply a theme file</string>
+    <string name="theme_apply_summary">A .vtheme file: its layout, look and wallpaper</string>
+    <string name="theme_apply_button">Apply</string>
+    <string name="theme_confirm">The theme replaces your home screen layout, its widgets included, and changes the look and the wallpaper. Your app drawer stays. What you have now is kept as an automatic backup.</string>
+    <string name="theme_applied">Theme applied: %1$s</string>
+    <string name="theme_failed">Couldn\'t apply the theme: %1$s</string>
+    <string name="theme_not_a_theme">This isn\'t a theme file</string>
+    <string name="deco_morning">Good morning</string>
+    <string name="deco_afternoon">Good afternoon</string>
+    <string name="deco_evening">Good evening</string>
+    <string name="deco_night">Good night</string>
+    <string name="deco_charging">charging</string>
+    <string name="deco_discharging">discharging</string>
+    <string name="deco_full">fully charged</string>
 </resources>

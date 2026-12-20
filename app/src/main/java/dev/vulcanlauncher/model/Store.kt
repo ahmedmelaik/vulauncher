@@ -29,6 +29,9 @@ fun dockIndex(page: Int) = -1 - page
 /** [Item.action] of an imported widget's spot. */
 const val WIDGET_SLOT = "widgetSlot"
 
+/** [Item.action] of a theme decoration (see home/Deco.kt). */
+const val DECO = "deco"
+
 data class Item(
     val page: Int,
     val x: Int,
@@ -63,8 +66,12 @@ data class Item(
     val isClock
         get() = action == "clock"
 
+    /** A theme decoration (text, image, battery ring or button): action [DECO], its look as JSON in [label]. */
+    val isDeco
+        get() = action == DECO
+
     val isAction
-        get() = action.isNotEmpty() && action != "activity" && !isClock && !isWidgetSlot
+        get() = action.isNotEmpty() && action != "activity" && !isClock && !isWidgetSlot && !isDeco
 
     /** An imported widget's spot, waiting for a new widget from provider [pkg]/[cls] (see BackupImport). */
     val isWidgetSlot
@@ -72,7 +79,7 @@ data class Item(
 
     /** Keeps its own size when moved, and never goes in the dock or a folder. */
     val isBlock
-        get() = isWidget || isClock || isWidgetSlot
+        get() = isWidget || isClock || isWidgetSlot || isDeco
 
     /** A plain app icon: can be merged into folders. */
     val isApp

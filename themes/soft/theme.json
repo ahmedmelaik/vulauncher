@@ -1,0 +1,375 @@
+{
+ "format": "vulauncher-theme-1",
+ "id": "soft",
+ "name": "Soft Cards",
+ "wallpaper": "wallpaper.jpg",
+ "fonts": {
+  "body": "fonts/Poppins-Medium.ttf",
+  "bold": "fonts/Poppins-Bold.ttf"
+ },
+ "grid": {
+  "cols": 4,
+  "rows": 9
+ },
+ "icons": {
+  "mono": true,
+  "bg": [
+   "#ECEEF3"
+  ],
+  "fg": "#24262B"
+ },
+ "settings": {
+  "dock": "off",
+  "searchBar": "off",
+  "indicator": "none",
+  "labels": "off",
+  "widgetOverlap": "on",
+  "iconSize": "48",
+  "shape": "circle",
+  "themedIcons": "on",
+  "iconShadow": "on",
+  "statusBar": "show",
+  "darkStatusIcons": "on",
+  "labelShadow": "off",
+  "wallpaperScroll": "off",
+  "pageMargin": "8x0",
+  "accent": "#212121",
+  "drawerTheme": "light"
+ },
+ "items": [
+  {
+   "x": 0,
+   "y": 1,
+   "w": 8,
+   "h": 4,
+   "deco": {
+    "bg": "#ECEEF3",
+    "radius": 22,
+    "shadow": 12,
+    "shadowColor": "#40A3AEC2",
+    "light": "#FFFFFFFF",
+    "margin": 10
+   }
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "w": 4,
+   "h": 1,
+   "deco": {
+    "color": "#24262B",
+    "font": "bold",
+    "text": "{t:MMMM, yyyy}",
+    "size": 12,
+    "padding": 24,
+    "valign": "bottom",
+    "tap": "calendar"
+   }
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "w": 4,
+   "h": 1,
+   "deco": {
+    "color": "#24262B",
+    "font": "bold",
+    "text": "{t:hh:mm a}",
+    "size": 12,
+    "padding": 24,
+    "align": "end",
+    "valign": "bottom",
+    "tap": "alarms",
+    "upper": true
+   }
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "w": 8,
+   "h": 1,
+   "deco": {
+    "color": "#24262B",
+    "font": "bold",
+    "text": "{t:EEEE}, {t:d}",
+    "size": 13,
+    "align": "center",
+    "valign": "bottom"
+   }
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "w": 8,
+   "h": 1,
+   "deco": {
+    "color": "#24262B",
+    "font": "bold",
+    "text": "Welcome Back",
+    "size": 30,
+    "align": "center",
+    "padding": 10
+   }
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "w": 2,
+   "h": 2,
+   "deco": {
+    "image": "avatar.jpg",
+    "radius": 1000,
+    "stroke": 5,
+    "strokeColor": "#ECEEF3",
+    "bg": "#ECEEF3",
+    "shadow": 10,
+    "shadowColor": "#40A3AEC2",
+    "margin": 2,
+    "tap": "gallery"
+   }
+  },
+  {
+   "x": 0,
+   "y": 5,
+   "w": 4,
+   "h": 5,
+   "deco": {
+    "bg": "#ECEEF3",
+    "radius": 22,
+    "shadow": 12,
+    "shadowColor": "#40A3AEC2",
+    "light": "#FFFFFFFF",
+    "margin": 10
+   }
+  },
+  {
+   "x": 0,
+   "y": 5,
+   "w": 4,
+   "h": 4,
+   "deco": {
+    "image": "photo.jpg",
+    "radius": 18,
+    "margin": 24,
+    "tap": "gallery"
+   }
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "w": 4,
+   "h": 1,
+   "deco": {
+    "color": "#24262B",
+    "font": "bold",
+    "text": "Music",
+    "size": 22,
+    "align": "center",
+    "valign": "top",
+    "tap": "music"
+   }
+  },
+  {
+   "x": 4,
+   "y": 5,
+   "w": 4,
+   "h": 3,
+   "deco": {
+    "bg": "#ECEEF3",
+    "radius": 22,
+    "shadow": 12,
+    "shadowColor": "#40A3AEC2",
+    "light": "#FFFFFFFF",
+    "margin": 10,
+    "ring": "battery",
+    "ringColor": "#24262B",
+    "trackColor": "#2224262B",
+    "ringWidth": 5,
+    "text": "{battery}%",
+    "font": "bold",
+    "size": 15,
+    "color": "#24262B",
+    "align": "center",
+    "padding": 4
+   }
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "w": 4,
+   "h": 2,
+   "deco": {
+    "bg": "#ECEEF3",
+    "radius": 22,
+    "shadow": 12,
+    "shadowColor": "#40A3AEC2",
+    "light": "#FFFFFFFF",
+    "margin": 10
+   }
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "w": 1,
+   "h": 2,
+   "deco": {
+    "color": "#24262B",
+    "font": "body",
+    "symbol": "prev",
+    "symbolColor": "#24262B",
+    "align": "center",
+    "tap": "music"
+   }
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "w": 2,
+   "h": 2,
+   "deco": {
+    "color": "#24262B",
+    "font": "body",
+    "symbol": "play",
+    "symbolColor": "#24262B",
+    "align": "center",
+    "tap": "music"
+   }
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "w": 1,
+   "h": 2,
+   "deco": {
+    "color": "#24262B",
+    "font": "body",
+    "symbol": "next",
+    "symbolColor": "#24262B",
+    "align": "center",
+    "tap": "music"
+   }
+  },
+  {
+   "x": 0,
+   "y": 10,
+   "w": 4,
+   "h": 3,
+   "deco": {
+    "bg": "#ECEEF3",
+    "radius": 22,
+    "shadow": 12,
+    "shadowColor": "#40A3AEC2",
+    "light": "#FFFFFFFF",
+    "margin": 10,
+    "text": "Calendar\n• {t:EEEE}\n• {t:d MMMM}",
+    "font": "body",
+    "size": 12,
+    "color": "#5A5E68",
+    "valign": "top",
+    "padding": 16,
+    "lineHeight": 1.4,
+    "tap": "calendar"
+   }
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "w": 4,
+   "h": 2,
+   "deco": {
+    "bg": "#ECEEF3",
+    "radius": 22,
+    "shadow": 12,
+    "shadowColor": "#40A3AEC2",
+    "light": "#FFFFFFFF",
+    "margin": 10,
+    "text": "Gallery",
+    "font": "bold",
+    "size": 22,
+    "color": "#24262B",
+    "align": "center",
+    "tap": "gallery"
+   }
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "w": 4,
+   "h": 5,
+   "deco": {
+    "bg": "#ECEEF3",
+    "radius": 22,
+    "shadow": 12,
+    "shadowColor": "#40A3AEC2",
+    "light": "#FFFFFFFF",
+    "margin": 10
+   }
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "w": 4,
+   "h": 2,
+   "deco": {
+    "color": "#24262B",
+    "font": "body",
+    "symbol": "clock",
+    "symbolColor": "#24262B",
+    "align": "center",
+    "tap": "alarms"
+   }
+  },
+  {
+   "x": 4,
+   "y": 12,
+   "w": 4,
+   "h": 2,
+   "deco": {
+    "color": "#24262B",
+    "font": "bold",
+    "text": "{t:HH:mm}\n{t:EEE, d MMM}",
+    "size": 26,
+    "align": "center",
+    "lineHeight": 1.0,
+    "tap": "alarms"
+   }
+  },
+  {
+   "x": 0,
+   "y": 16,
+   "w": 2,
+   "h": 2,
+   "apps": [
+    "role:phone"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 16,
+   "w": 2,
+   "h": 2,
+   "apps": [
+    "com.whatsapp",
+    "role:messages"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 16,
+   "w": 2,
+   "h": 2,
+   "apps": [
+    "role:camera"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 16,
+   "w": 2,
+   "h": 2,
+   "apps": [
+    "role:settings"
+   ]
+  }
+ ]
+}

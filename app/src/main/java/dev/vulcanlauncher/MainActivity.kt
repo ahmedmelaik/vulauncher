@@ -54,6 +54,7 @@ import dev.vulcanlauncher.home.WidgetHostView
 import dev.vulcanlauncher.home.Workspace
 import dev.vulcanlauncher.home.answerClose
 import dev.vulcanlauncher.home.clockView
+import dev.vulcanlauncher.home.decoView
 import dev.vulcanlauncher.home.closeOverlay
 import dev.vulcanlauncher.home.defaultLayout
 import dev.vulcanlauncher.home.endCircle
@@ -179,6 +180,7 @@ class MainActivity : VulcanActivity() {
         const val REQ_VOICE = 12
         const val REQ_SAVE_APK = 13
         const val REQ_BACKUP_FOLDER = 14
+        const val REQ_THEME = 15
         /** The live launcher activity, for the on-device check (androidTest/DeviceCheck). */
         var running: java.lang.ref.WeakReference<MainActivity>? = null
         private val autoBackupWorker =
@@ -2081,6 +2083,7 @@ class MainActivity : VulcanActivity() {
             return if (item.children.isEmpty()) widgetFlow.widgetView(item) else widgetFlow.stackView(item)
         if (item.isWidgetSlot) return widgetFlow.widgetSlotView(item)
         if (item.isClock) return clockView()
+        if (item.isDeco) return decoView(item)
         val (label, icon) = resolve(item) ?: return null
         val key =
             if (item.folder) item.children.joinToString("|") { repo.badgeKey(it.pkg, it.user) }

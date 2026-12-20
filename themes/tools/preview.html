@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Vulauncher theme preview</title>
+<style>
+body{margin:0;background:#2b2b2b;display:flex;gap:28px;padding:28px;flex-wrap:wrap;font-family:sans-serif}
+.phone{width:412px;height:915px;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #111,0 20px 50px #0008;background-size:cover;background-position:center}
+.sb{position:absolute;top:0;left:0;right:0;height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:500 13px sans-serif;z-index:9}
+.nav{position:absolute;bottom:8px;left:50%;width:110px;margin-left:-55px;height:4px;border-radius:2px;z-index:9}
+.cell{position:absolute;box-sizing:border-box;display:flex}
+.deco{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+.txt{white-space:pre-wrap;width:100%}
+.app{align-items:center;justify-content:center}
+.ic{display:flex;align-items:center;justify-content:center;font:600 15px sans-serif}
+.name{color:#ddd;text-align:center;font:13px sans-serif;margin-top:6px}
+</style></head><body>
+<script>
+// Mirrors ThemeDeco.kt: draws a theme.json the way the launcher does, for checking a theme without a phone.
+const ROLE_GLYPH={phone:'☎',messages:'✉',camera:'◉',browser:'◍',gallery:'▣',music:'♪',maps:'⌖',email:'@',calendar:'▦',contacts:'☺',settings:'⚙',clock:'◷',files:'▤',video:'▶',notes:'✎',store:'▲',calculator:'±'};
+const PKG_GLYPH={'com.whatsapp':'✆','org.telegram.messenger':'➤','com.google.android.youtube':'▶','com.instagram.android':'◎','com.facebook.orca':'ϟ','com.spotify.music':'≋','com.twitter.android':'✕','com.pinterest':'P','com.android.vending':'▲','com.google.android.googlequicksearchbox':'G','com.google.android.keep':'✎'};
+const COLORS=['#E24A5A','#F2A93B','#3BA4E8','#46B86A','#9C5BD6','#EF6B3A','#2CB5A8','#D94C8A'];
+const SYM={search:'⌕',flashlight:'ϟ',prev:'⏮',play:'▶',next:'⏭',clock:'◷'};
+function fmt(p,d){const L=navigator.language;const map={EEEE:{weekday:'long'},EEE:{weekday:'short'},MMMM:{month:'long'},MMM:{month:'short'},yyyy:{year:'numeric'}};
+ return p.replace(/EEEE|EEE|MMMM|MMM|yyyy|dd|d|HH|mm/g,t=>{if(map[t])return d.toLocaleString('en',map[t]);
+  if(t=='dd')return String(d.getDate()).padStart(2,'0');if(t=='d')return d.getDate();if(t=='HH')return String(d.getHours()).padStart(2,'0');if(t=='mm')return String(d.getMinutes()).padStart(2,'0');});}
+function hex(c){if(c&&c.length==9)return '#'+c.slice(3)+c.slice(1,3);return c;}
+function expand(s){const d=new Date(2026,11,20,19,8);const h=d.getHours();
+ return s.replace(/\{t:([^}]*)\}/g,(_,p)=>fmt(p,d)).replace(/\{battery\}/g,'78').replace(/\{status\}/g,'discharging')
+  .replace(/\{greeting\}/g,h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening');}
+async function render(dir){
+ const t=await (await fetch(dir+'/theme.json')).json();
+ for(const [k,f] of Object.entries(t.fonts||{})){const ff=new FontFace(t.id+'-'+k,`url(${dir}/../${f})`);await ff.load();document.fonts.add(ff);}
+ const ph=document.createElement('div');ph.className='phone';ph.style.backgroundImage=`url(${dir}/${t.wallpaper})`;
+ const s=t.settings||{};const dark=s.darkStatusIcons=='on';
+ ph.innerHTML=`<div class="sb" style="color:${dark?'#222':'#fff'}"><span>19:08</span><span>▾ ▮ 78%</span></div><div class="nav" style="background:${dark?'#222':'#fff'}"></div>`;
+ const [mx,my]=(s.pageMargin||'0x0').split('x').map(Number);
+ const top=36+my,bottom=28+my,left=mx,W=412-2*mx,H=915-top-bottom;
+ const C=t.grid.cols*2,R=t.grid.rows*2,cw=W/C,rh=H/R;const icon=+(s.iconSize||64);
+ let n=0;
+ for(const it of t.items){const c=document.createElement('div');c.className='cell';
+  Object.assign(c.style,{left:left+it.x*cw+'px',top:top+it.y*rh+'px',width:(it.w||1)*cw+'px',height:(it.h||1)*rh+'px'});
+  if(it.apps){c.classList.add('app');const id=it.apps[0];const g=id.startsWith('role:')?ROLE_GLYPH[id.slice(5)]:PKG_GLYPH[id]||id[0];
+   const ic=t.icons&&t.icons.mono;const bg=ic?t.icons.bg[n%t.icons.bg.length]:COLORS[n%COLORS.length];n++;
+   const r=s.shape=='circle'?'50%':s.shape=='rounded'?'22%':'30%';
+   c.innerHTML=`<div class="ic" style="width:${icon}px;height:${icon}px;border-radius:${r};background:${bg};color:${ic?t.icons.fg:'#fff'};font-size:${icon*0.42}px">${g}</div>`;}
+  else{const d=it.deco,m=d.margin||0;const e=document.createElement('div');e.className='deco';
+   Object.assign(e.style,{inset:m+'px',background:hex(d.bg)||'transparent',borderRadius:Math.min(d.radius||0,9999)+'px',padding:(d.padding||0)+'px',
+    justifyContent:{top:'flex-start',bottom:'flex-end'}[d.valign]||'center',border:d.stroke?`${d.stroke}px solid ${d.strokeColor}`:'none',boxShadow:d.shadow?`${d.shadow/2}px ${d.shadow/2}px ${d.shadow}px ${hex(d.shadowColor)}`+(d.light?`, -${d.shadow/2}px -${d.shadow/2}px ${d.shadow}px ${hex(d.light)}`:''):'none'});
+   const ff=d.font&&t.fonts&&t.fonts[d.font]?`'${t.id}-${d.font}'`:'sans-serif';
+   if(d.image){e.style.backgroundImage=`url(${dir}/${d.image})`;e.style.backgroundSize='cover';e.style.backgroundPosition='center';}
+   let inner='';
+   if(d.ring){const sz=Math.min(c.style.width.replace('px',''),c.style.height.replace('px',''))-2*m-(d.ringWidth||2)*2-8;
+     inner=`<svg style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg)" width="${sz}" height="${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${sz/2-d.ringWidth}" fill="none" stroke="${d.trackColor}" stroke-width="${d.ringWidth}"/><circle cx="${sz/2}" cy="${sz/2}" r="${sz/2-d.ringWidth}" fill="none" stroke="${d.ringColor}" stroke-width="${d.ringWidth}" stroke-dasharray="${Math.PI*(sz-2*d.ringWidth)*0.78} 9999" stroke-linecap="round"/></svg>`;}
+   const txt=d.text?expand(d.text):'';const up=d.upper?'uppercase':'none';
+   let size=d.size;if(size===0){size=(parseFloat(c.style.height)-2*m-2*(d.padding||0))*0.95;}
+   const row=d.symbol?`display:flex;align-items:center;gap:10px;justify-content:${{center:'center',end:'flex-end'}[d.align]||'flex-start'}`:'';
+   const sym=d.symbol?`<span style="flex:none;width:30px;height:30px;border-radius:50%;background:${d.symbolBg||'transparent'};color:${d.symbolColor};display:flex;align-items:center;justify-content:center;font-size:18px">${SYM[d.symbol]}</span>`:'';
+   if(txt||sym)inner+=`<div style="${row};position:relative;padding:${d.symbol&&!d.symbolBg?'0 14px':'0'}"> ${sym}<div class="txt" style="${d.symbol?'width:auto;':''}font-family:${ff};font-size:${size}px;line-height:${d.lineHeight||1.1};color:${d.color};text-align:${d.align||'left'};letter-spacing:${d.spacing||0}em;text-transform:${up}">${txt}</div></div>`;
+   if(d.caption)inner+=`<div style="position:relative;text-align:center;font:9px ${ff};color:${d.color};opacity:.8">${d.caption}</div>`;
+   e.innerHTML=inner;c.appendChild(e);}
+  ph.appendChild(c);}
+ const wrap=document.createElement('div');wrap.appendChild(ph);const nm=document.createElement('div');nm.className='name';nm.textContent=t.name;wrap.appendChild(nm);document.body.appendChild(wrap);
+}
+(async()=>{for(const d of (new URLSearchParams(location.search).get('t')||'../sunset,../paper,../woods,../dot,../soft').split(','))await render(d);document.title+=' ready';})();
+</script></body></html>

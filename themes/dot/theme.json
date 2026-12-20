@@ -1,0 +1,35 @@
+{
+  "format": "vulauncher-theme-1",
+  "id": "dot",
+  "name": "Dot Matrix",
+  "wallpaper": "wallpaper.jpg",
+  "fonts": { "dot": "fonts/Doto.ttf", "mono": "fonts/SpaceMono-Regular.ttf", "serif": "fonts/DMSerifDisplay-Regular.ttf" },
+  "grid": { "cols": 4, "rows": 9 },
+  "icons": { "mono": true, "bg": ["#F4F4F4"], "fg": "#111111" },
+  "settings": {
+    "dock": "off", "searchBar": "off", "indicator": "none", "labels": "off", "widgetOverlap": "on",
+    "iconSize": "44", "shape": "circle", "themedIcons": "on", "statusBar": "show",
+    "labelShadow": "off", "wallpaperScroll": "off", "pageMargin": "8x0", "accent": "#E53935", "drawerTheme": "dark"
+  },
+  "items": [
+    { "x": 0, "y": 0, "w": 6, "h": 1, "deco": { "text": "WELCOME BACK", "font": "mono", "size": 9, "color": "#BDBDBD", "valign": "bottom", "padding": 10 } },
+    { "x": 0, "y": 1, "w": 8, "h": 1, "deco": { "text": "{greeting}", "font": "dot", "size": 26, "color": "#FFFFFF", "upper": true, "valign": "center", "padding": 10 } },
+    { "x": 0, "y": 2, "w": 8, "h": 2, "deco": { "text": "Today is {t:EEEE}. Battery is at {battery}% and {status}. Have a good one.", "font": "mono", "size": 10, "color": "#D6D6D6", "valign": "top", "padding": 10, "lineHeight": 1.3 } },
+    { "x": 0, "y": 4, "w": 4, "h": 2, "deco": { "text": "{t:HH:mm}", "font": "dot", "size": 32, "color": "#FFFFFF", "bg": "#D71921", "radius": 1000, "margin": 6, "align": "center", "tap": "alarms" } },
+    { "x": 4, "y": 4, "w": 4, "h": 2, "deco": { "text": "{t:d MMM yyyy}", "font": "mono", "size": 12, "color": "#111111", "bg": "#F4F4F4", "radius": 1000, "margin": 6, "align": "center", "upper": true, "tap": "calendar" } },
+    { "x": 0, "y": 6, "w": 2, "h": 2, "apps": ["role:clock"] },
+    { "x": 2, "y": 6, "w": 2, "h": 2, "apps": ["com.android.vending", "role:store"] },
+    { "x": 4, "y": 6, "w": 4, "h": 4, "deco": { "ring": "battery", "ringColor": "#111111", "trackColor": "#22111111", "ringWidth": 10, "text": "{battery}%", "font": "mono", "size": 26, "color": "#111111", "bg": "#F4F4F4", "radius": 1000, "margin": 6, "align": "center" } },
+    { "x": 0, "y": 8, "w": 2, "h": 2, "apps": ["role:settings"] },
+    { "x": 2, "y": 8, "w": 2, "h": 2, "apps": ["com.google.android.googlequicksearchbox", "role:browser"] },
+    { "x": 0, "y": 10, "w": 4, "h": 4, "deco": { "image": "photo.jpg", "radius": 30, "stroke": 6, "strokeColor": "#F4F4F4", "margin": 6, "tap": "gallery" } },
+    { "x": 4, "y": 10, "w": 2, "h": 2, "apps": ["role:contacts"] },
+    { "x": 6, "y": 10, "w": 2, "h": 2, "apps": ["role:phone"] },
+    { "x": 4, "y": 12, "w": 4, "h": 2, "deco": { "symbol": "flashlight", "symbolColor": "#D71921", "symbolBg": "#FFFFFF", "text": "Flashlight", "font": "mono", "size": 12, "color": "#FFFFFF", "bg": "#D71921", "radius": 1000, "margin": 6, "tap": "torch" } },
+    { "x": 0, "y": 14, "w": 2, "h": 2, "apps": ["role:settings", "role:files"] },
+    { "x": 2, "y": 14, "w": 2, "h": 2, "apps": ["role:gallery"] },
+    { "x": 4, "y": 14, "w": 2, "h": 2, "apps": ["role:music"] },
+    { "x": 6, "y": 14, "w": 2, "h": 2, "apps": ["role:camera"] },
+    { "x": 0, "y": 16, "w": 8, "h": 2, "deco": { "symbol": "search", "symbolColor": "#111111", "text": "Search", "font": "mono", "size": 12, "color": "#555555", "bg": "#F4F4F4", "radius": 1000, "margin": 8, "align": "start", "tap": "search" } }
+  ]
+}

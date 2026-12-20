@@ -1,0 +1,30 @@
+{
+  "format": "vulauncher-theme-1",
+  "id": "woods",
+  "name": "Quiet Woods",
+  "wallpaper": "wallpaper.jpg",
+  "fonts": { "head": "fonts/Teko.ttf", "body": "fonts/Poppins-Regular.ttf", "bold": "fonts/Poppins-Medium.ttf" },
+  "grid": { "cols": 4, "rows": 9 },
+  "icons": { "mono": true, "bg": ["#1C1C1C"], "fg": "#FFFFFF" },
+  "settings": {
+    "dock": "off", "searchBar": "off", "indicator": "none", "labels": "off", "widgetOverlap": "on",
+    "iconSize": "40", "shape": "circle", "themedIcons": "on", "statusBar": "show",
+    "labelShadow": "off", "wallpaperScroll": "off", "pageMargin": "0x0", "accent": "#212121", "drawerTheme": "light"
+  },
+  "items": [
+    { "x": 0, "y": 9, "w": 8, "h": 9, "deco": { "bg": "#FAFAF8" } },
+    { "x": 2, "y": 3, "w": 2, "h": 2, "deco": { "text": "{t:HH}", "caption": "Hours", "font": "bold", "size": 30, "color": "#1A1A1A", "bg": "#B4A9A9A6", "radius": 10, "margin": 4, "align": "center", "tap": "alarms" } },
+    { "x": 4, "y": 3, "w": 2, "h": 2, "deco": { "text": "{t:mm}", "caption": "Mins", "font": "bold", "size": 30, "color": "#1A1A1A", "bg": "#B4A9A9A6", "radius": 10, "margin": 4, "align": "center", "tap": "alarms" } },
+    { "x": 0, "y": 10, "w": 8, "h": 1, "deco": { "text": "{t:EEEE}", "font": "head", "size": 34, "color": "#151515", "upper": true, "spacing": 0.3, "align": "center", "tap": "calendar" } },
+    { "x": 0, "y": 11, "w": 8, "h": 2, "deco": { "text": "Battery level is {battery}%, status is {status}\nToday is {t:EEEE, d MMMM yyyy}\nTime is {t:HH:mm}", "font": "body", "size": 11, "color": "#2B2B2B", "align": "center", "valign": "top", "lineHeight": 1.35 } },
+    { "x": 2, "y": 13, "w": 4, "h": 1, "deco": { "symbol": "search", "symbolColor": "#FFFFFF", "symbolBg": "#1C1C1C", "text": "Search Now", "font": "bold", "size": 13, "color": "#1A1A1A", "align": "center", "tap": "search" } },
+    { "x": 0, "y": 14, "w": 2, "h": 2, "apps": ["com.twitter.android", "role:browser"] },
+    { "x": 2, "y": 14, "w": 2, "h": 2, "apps": ["com.google.android.youtube", "role:video"] },
+    { "x": 4, "y": 14, "w": 2, "h": 2, "apps": ["role:music", "com.spotify.music"] },
+    { "x": 6, "y": 14, "w": 2, "h": 2, "apps": ["com.instagram.android", "role:camera"] },
+    { "x": 0, "y": 16, "w": 2, "h": 2, "apps": ["role:phone"] },
+    { "x": 2, "y": 16, "w": 2, "h": 2, "apps": ["org.telegram.messenger", "com.whatsapp", "role:messages"] },
+    { "x": 4, "y": 16, "w": 2, "h": 2, "apps": ["com.pinterest", "role:gallery"] },
+    { "x": 6, "y": 16, "w": 2, "h": 2, "apps": ["com.facebook.orca", "role:email"] }
+  ]
+}
